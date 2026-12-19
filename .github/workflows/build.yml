@@ -4,7 +4,7 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  build:
+  test:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -14,9 +14,18 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
-      - run: npm install --prefix "$RUNNER_TEMP/tools" jsdom@25 playwright@1.49
+      - run: npm install --prefix "$RUNNER_TEMP/tools" jsdom@25
       - run: node pages.test.mjs "$RUNNER_TEMP/tools"
-      - run: npx --prefix "$RUNNER_TEMP/tools" playwright install --with-deps chromium
+  phone:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/tools" playwright@1.49
       - run: node screens.mjs "$RUNNER_TEMP/tools"
       - uses: actions/upload-artifact@v4
         if: always()

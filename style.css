@@ -83,7 +83,7 @@ svg, img { display: block; flex: none; }
 .answer .body::after { content: ''; display: block; height: var(--question); }
 [aria-expanded=true] + .answer { grid-template-rows: 1fr; visibility: visible; }
 
-/* Download panel */
+/* Closing panel */
 .cta { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 48px 24px; background: var(--surface); border-radius: var(--radius); text-align: center; }
 .cta .display { max-width: 640px; }
 .cta .lead { margin-top: 16px; max-width: 512px; font-size: 24px; line-height: 1.35; color: var(--muted); }
@@ -93,13 +93,13 @@ svg, img { display: block; flex: none; }
 .footer { border-top: 1px solid var(--line); background: var(--bg); --mark-bg: var(--bg); }
 .footer > .container { padding-block: 48px; }
 .footer .logo { font-size: 26px; line-height: 27px; }
-.footer-top { display: grid; gap: 48px; }
+.footer-top { display: grid; align-items: start; gap: 48px; }
 .footer .body { max-width: 384px; }
 .footer-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .footer h3 { margin-bottom: 12px; font-size: 14px; font-weight: 700; line-height: 21px; letter-spacing: .05em; }
 .footer ul { display: flex; flex-direction: column; gap: 8px; }
 .footer li { font-size: 14px; line-height: 24px; color: var(--muted); }
-.legal { margin-top: 24px; font-size: 14px; line-height: 21px; color: var(--faint); text-align: center; }
+.legal { margin-top: 24px; font-size: 14px; line-height: 21px; color: var(--muted); text-align: center; }
 
 /* Other pages */
 .page { padding: var(--section) 0 32px; }
@@ -199,6 +199,7 @@ svg, img { display: block; flex: none; }
 .gym-top { display: flex; align-items: center; gap: 20px; font-weight: 800; }
 .gym-top div { flex: 1; max-width: 200px; }
 .gym-top progress { margin-top: 4px; }
+.gym-view > .body + .grid, .gym-view > .body + .card { margin-top: 16px; }
 .gym-top span { display: flex; align-items: center; gap: 6px; }
 .gym-top span:nth-child(2) { margin-left: auto; }
 .gym-nav { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; margin: 32px calc(var(--gutter) * -1) 0; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
