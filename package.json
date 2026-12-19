@@ -1,0 +1,12 @@
+{
+  "name": "gym-ranks-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node plan.test.mjs && node gym.test.mjs && node sw.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.2.0"
+  }
+}
