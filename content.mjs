@@ -1,7 +1,7 @@
 // All wording lives here. Change BRAND to rename the app everywhere.
 import { GROUPS, LIBRARY } from './gym.js'
 
-export const BRAND = 'Gym Ranks'
+export const BRAND = 'Iron Ladder'
 
 const B = BRAND
 const ALL = [...LIBRARY.values()]

@@ -1,4 +1,4 @@
-# Gym Ranks
+# Iron Ladder
 
 Our family's gym log: plans, workouts, strength ranks and food. A static website that installs on a phone. All wording and the app's name are in `content.mjs`.
 
