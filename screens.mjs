@@ -17,44 +17,37 @@ mkdirSync('screens', { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome' })
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
 const errors = []
-const open = async () => {
-  const tab = await context.newPage()
-  tab.on('pageerror', e => errors.push(`${tab.url()}: ${e.message}`))
-  tab.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
-  return tab
-}
-const page = await open()
-const shot = async (name, full = true, tab = page) => {
-  const wide = await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+const page = await context.newPage()
+page.setDefaultTimeout(10000)
+page.on('pageerror', e => errors.push(`${page.url()}: ${e.message}`))
+page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
+const shot = async (name, full = true) => {
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   assert(wide <= 0, `${name} scrolls sideways by ${wide}px`)
-  await tab.screenshot({ path: `screens/${name}.png`, fullPage: full })
+  await page.screenshot({ path: `screens/${name}.png`, fullPage: full })
 }
 
 const paths = readdirSync('dist', { recursive: true }).filter(f => f.endsWith('index.html')).map(f => `/${f.replace(/\/?index\.html$/, '')}`)
-const queue = [...paths]
-const visit = async tab => {
-  for (let path; (path = queue.shift());) {
-    await tab.goto(origin + path, { waitUntil: 'networkidle' })
-    await shot(path === '/' ? 'home' : path.slice(1).replaceAll('/', '-'), true, tab)
-  }
+for (const path of paths) {
+  await page.goto(origin + path)
+  await shot(path === '/' ? 'home' : path.slice(1).replaceAll('/', '-'))
 }
-await Promise.all([page, await open(), await open(), await open()].map(visit))
 const person = { plan: { start: '2026-12-14', answers: { sex: 'male', goal: 'muscle', age: 30, height: 180, weight: 80, days: 4, kit: ['barbell', 'bench', 'dumbbells', 'machines', 'bar'] } }, workouts: [{ date: '2026-12-15', name: 'Upper', sets: [{ ex: 'Bench Press', kg: 80, reps: 5 }, { ex: 'Squat', kg: 120, reps: 5 }] }] }
 await page.evaluate(log => localStorage.setItem('gym-log', JSON.stringify(log)), person)
 for (const tab of ['home', 'food', 'train', 'ranks', 'bodygraph', 'profile', 'data']) {
-  await page.goto(`${origin}/gym#${tab}`, { waitUntil: 'networkidle' })
-  await page.reload({ waitUntil: 'networkidle' })
+  await page.goto(`${origin}/gym#${tab}`)
+  await page.reload()
   await shot(`app-${tab}`, false)
 }
 await page.setViewportSize({ width: 1280, height: 900 })
 for (const path of ['', 'tools', 'exercises/chest']) {
-  await page.goto(`${origin}/${path}`, { waitUntil: 'networkidle' })
+  await page.goto(`${origin}/${path}`)
   await shot(`wide-${path.replace('/', '-') || 'home'}`)
 }
 
 // The site only registers this on https, so the test does it by hand.
 await page.evaluate(async () => { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready })
-await page.reload({ waitUntil: 'networkidle' })
+await page.reload()
 await context.setOffline(true)
 server.closeAllConnections(); server.close()
 for (const path of ['/gym', '/plan', '/research/strength-standards']) {
